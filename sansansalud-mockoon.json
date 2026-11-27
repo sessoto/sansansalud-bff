@@ -9,7 +9,7 @@
   "folders": [],
   "routes": [
     {
-      "uuid": "5a1e0000-0000-4000-8000-000000000002",
+      "uuid": "5a1e0000-0000-4000-8000-000000000003",
       "type": "http",
       "documentation": "Obtener listado de atenciones médicas",
       "method": "get",
@@ -33,6 +33,33 @@
           "default": true,
           "crudKey": "id",
           "callbacks": []
+        },
+        {
+          "uuid": "5a1e0000-0000-4000-8000-000000000002",
+          "body": "{\n  \"statusCode\": 500,\n  \"message\": \"Error interno del servidor hospitalario\",\n  \"error\": \"Internal Server Error\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "Error interno del servidor hospitalario (se activa con ?error=500)",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "error",
+              "value": "500",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
         }
       ],
       "responseMode": null,
@@ -40,14 +67,14 @@
       "streamingInterval": 0
     },
     {
-      "uuid": "5a1e0000-0000-4000-8000-000000000007",
+      "uuid": "5a1e0000-0000-4000-8000-000000000008",
       "type": "http",
       "documentation": "Obtener el detalle de una atención por ID",
       "method": "get",
       "endpoint": "atenciones/:id",
       "responses": [
         {
-          "uuid": "5a1e0000-0000-4000-8000-000000000003",
+          "uuid": "5a1e0000-0000-4000-8000-000000000004",
           "body": "{\n  \"id\": \"AT-101\",\n  \"pacienteRut\": \"19876543-2\",\n  \"pacienteNombre\": \"Constanza\",\n  \"pacienteApellido\": \"Valenzuela\",\n  \"medicoNombre\": \"Roberto\",\n  \"medicoApellido\": \"Munoz\",\n  \"especialidad\": \"CARDIOLOGIA\",\n  \"fechaHora\": \"2026-12-01T09:30:00Z\",\n  \"prevision\": \"FONASA\",\n  \"valorConsulta\": 45000,\n  \"estado\": \"CONFIRMADA\",\n  \"boxAtencion\": \"Box 304 - Piso 3\",\n  \"observacionesInternas\": \"Paciente con antecedentes de hipertensión arterial\",\n  \"sucursal\": \"Clínica Viña del Mar\",\n  \"codigoArancelario\": \"CARD-01-FON\"\n}",
           "latency": 0,
           "statusCode": 200,
@@ -74,7 +101,7 @@
           "callbacks": []
         },
         {
-          "uuid": "5a1e0000-0000-4000-8000-000000000004",
+          "uuid": "5a1e0000-0000-4000-8000-000000000005",
           "body": "{\n  \"id\": \"AT-102\",\n  \"pacienteRut\": \"17654321-K\",\n  \"pacienteNombre\": \"Diego\",\n  \"pacienteApellido\": \"Martinez\",\n  \"medicoNombre\": \"Camila\",\n  \"medicoApellido\": \"Fernandez\",\n  \"especialidad\": \"TRAUMATOLOGIA\",\n  \"fechaHora\": \"2026-12-01T11:00:00Z\",\n  \"prevision\": \"ISAPRE\",\n  \"valorConsulta\": 60000,\n  \"estado\": \"PENDIENTE\",\n  \"boxAtencion\": \"Box 102 - Piso 1\",\n  \"observacionesInternas\": \"Revisión radiografía de tobillo izquierdo\",\n  \"sucursal\": \"Centro Médico Reñaca\",\n  \"codigoArancelario\": \"TRAUM-04-ISA\"\n}",
           "latency": 0,
           "statusCode": 200,
@@ -101,7 +128,7 @@
           "callbacks": []
         },
         {
-          "uuid": "5a1e0000-0000-4000-8000-000000000005",
+          "uuid": "5a1e0000-0000-4000-8000-000000000006",
           "body": "{\n  \"id\": \"AT-103\",\n  \"pacienteRut\": \"20123456-7\",\n  \"pacienteNombre\": \"Valentina\",\n  \"pacienteApellido\": \"Rivas\",\n  \"medicoNombre\": \"Matias\",\n  \"medicoApellido\": \"Sepulveda\",\n  \"especialidad\": \"PEDIATRIA\",\n  \"fechaHora\": \"2026-12-01T14:15:00Z\",\n  \"prevision\": \"PARTICULAR\",\n  \"valorConsulta\": 50000,\n  \"estado\": \"REALIZADA\",\n  \"boxAtencion\": \"Box 208 - Piso 2\",\n  \"observacionesInternas\": \"Control de niño sano 4 años\",\n  \"sucursal\": \"Clínica Viña del Mar\",\n  \"codigoArancelario\": \"PED-02-PART\"\n}",
           "latency": 0,
           "statusCode": 200,
@@ -128,7 +155,7 @@
           "callbacks": []
         },
         {
-          "uuid": "5a1e0000-0000-4000-8000-000000000006",
+          "uuid": "5a1e0000-0000-4000-8000-000000000007",
           "body": "{\n  \"statusCode\": 404,\n  \"message\": \"Atención médica no encontrada\",\n  \"error\": \"Not Found\"\n}",
           "latency": 0,
           "statusCode": 404,
@@ -155,11 +182,11 @@
   "rootChildren": [
     {
       "type": "route",
-      "uuid": "5a1e0000-0000-4000-8000-000000000002"
+      "uuid": "5a1e0000-0000-4000-8000-000000000003"
     },
     {
       "type": "route",
-      "uuid": "5a1e0000-0000-4000-8000-000000000007"
+      "uuid": "5a1e0000-0000-4000-8000-000000000008"
     }
   ],
   "proxyMode": false,

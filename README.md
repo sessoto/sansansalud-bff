@@ -20,6 +20,10 @@ Backend for Frontend en NestJS que consume la API del sistema hospitalario simul
 | `GET /atenciones` | `GET /api/atenciones` | 200 lista transformada · 500 si la API falla |
 | `GET /atenciones/:id` | `GET /api/atenciones/:id` | 200 atención transformada · 404 si no existe · 500 si la API falla |
 
+El mock incluye las respuestas del swagger: `GET /api/atenciones` responde 200 (por defecto) y 500 (con `?error=500`, o marcándola como respuesta por defecto en Mockoon); `GET /api/atenciones/:id` responde 200 para AT-101, AT-102 y AT-103, y 404 para cualquier otro id.
+
+El BFF responde 500 controlado si la API está caída, responde un error, tarda más de 5 segundos o entrega un formato inesperado.
+
 ## Estructura
 
 ```
